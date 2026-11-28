@@ -88,7 +88,7 @@ Frontend starts on **http://localhost:5173**
 
 Import the repository root as a Vercel project. The root `vercel.json` configures the `client` and `server` services and routes `/api/*` requests to the API. The client uses `/api` by default, so no `VITE_API_URL` setting is needed for this deployment.
 
-Configure the server service with a reachable PostgreSQL database. For Supabase, use the **Transaction pooler** connection URL as `DATABASE_URL`. The server also accepts `POSTGRES_URL`; either URL takes precedence over the individual settings. For a database without a connection URL, configure:
+Configure the server service with a reachable PostgreSQL database. For Supabase, use the **Transaction pooler** connection URL as `DATABASE_URL`. The server also accepts `POSTGRES_URL`; either URL takes precedence over the individual settings. Configure either a URL or the `DB_*` fields, not both, to avoid a stale URL overriding the host settings. For a database without a connection URL, configure:
 
 - `DB_HOST`
 - `DB_PORT`
