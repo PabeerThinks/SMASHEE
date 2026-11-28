@@ -98,6 +98,10 @@ Configure the server service with a reachable PostgreSQL database. For Supabase,
 
 The server uses SSL and a one-connection pool when a URL is configured, which is suitable for serverless deployments. Create the tables in the hosted database by running `server/migrations/init.sql` in the provider's SQL editor only if the database is empty; this script drops existing tables. Do not add local `.env` files or database credentials to the repository.
 
+### Supabase VS Code extension
+
+The workspace recommends the Supabase VS Code extension for local database tooling. The extension requires the Supabase CLI and Docker Desktop with a local Supabase stack running; installing the extension alone does not create or connect a hosted database.
+
 ## 🎯 How It Works
 
 ### Create a Tournament
