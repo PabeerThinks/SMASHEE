@@ -88,7 +88,7 @@ Frontend starts on **http://localhost:5173**
 
 Import the repository root as a Vercel project. The root `vercel.json` configures the `client` and `server` services and routes `/api/*` requests to the API. The client uses `/api` by default, so no `VITE_API_URL` setting is needed for this deployment.
 
-Configure the server service with environment variables for a reachable PostgreSQL database:
+Configure the server service with a reachable PostgreSQL database. For Supabase, use the **Transaction pooler** connection URL as `DATABASE_URL`. The server also accepts `POSTGRES_URL`; either URL takes precedence over the individual settings. For a database without a connection URL, configure:
 
 - `DB_HOST`
 - `DB_PORT`
@@ -96,7 +96,7 @@ Configure the server service with environment variables for a reachable PostgreS
 - `DB_USER`
 - `DB_PASSWORD`
 
-Use the database provider's connection and SSL requirements. Do not add local `.env` files to the repository.
+The server uses SSL and a one-connection pool when a URL is configured, which is suitable for serverless deployments. Create the tables in the hosted database by running `server/migrations/init.sql` in the provider's SQL editor only if the database is empty; this script drops existing tables. Do not add local `.env` files or database credentials to the repository.
 
 ## 🎯 How It Works
 
