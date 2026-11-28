@@ -96,7 +96,7 @@ Configure the server service with a reachable PostgreSQL database. For Supabase,
 - `DB_USER`
 - `DB_PASSWORD`
 
-The server uses SSL and a one-connection pool when a URL is configured, which is suitable for serverless deployments. Create the tables in the hosted database by running `server/migrations/init.sql` in the provider's SQL editor only if the database is empty; this script drops existing tables. Do not add local `.env` files or database credentials to the repository.
+Set `DB_SSL=true` when using individual connection fields with Supabase. The server validates Supabase's TLS certificate using `server/certs/supabase-prod-ca-2021.crt` rather than disabling certificate checks. It uses SSL and a one-connection pool when a URL is configured, which is suitable for serverless deployments. Create the tables in a new hosted database by running `server/migrations/init.sql` only if the database is empty; this script drops existing tables. Do not add local `.env` files or database credentials to the repository.
 
 ### Supabase VS Code extension
 
