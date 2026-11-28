@@ -84,6 +84,20 @@ Frontend starts on **http://localhost:5173**
 
 ---
 
+## Deploy on Vercel
+
+Import the repository root as a Vercel project. The root `vercel.json` configures the `client` and `server` services and routes `/api/*` requests to the API. The client uses `/api` by default, so no `VITE_API_URL` setting is needed for this deployment.
+
+Configure the server service with environment variables for a reachable PostgreSQL database:
+
+- `DB_HOST`
+- `DB_PORT`
+- `DB_NAME`
+- `DB_USER`
+- `DB_PASSWORD`
+
+Use the database provider's connection and SSL requirements. Do not add local `.env` files to the repository.
+
 ## 🎯 How It Works
 
 ### Create a Tournament
