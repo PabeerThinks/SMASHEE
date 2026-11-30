@@ -233,7 +233,7 @@ export default function TeamSetup() {
 
         {error && <div className="alert alert-error mb-2">{error}</div>}
 
-        <div className="card" style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
+        <div className="card team-setup-submit" style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
           <div style={{ flex: 1 }}>
             <div style={{ fontWeight: 700, marginBottom: '0.25rem' }}>Ready to generate fixtures?</div>
             <div style={{ fontSize: '0.85rem', color: 'var(--text-muted)' }}>

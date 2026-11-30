@@ -100,6 +100,7 @@ body::before {
 /* ===== LAYOUT ===== */
 .app-container {
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   flex-direction: column;
 }
@@ -732,13 +733,115 @@ select.form-control {
   .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
   .navbar { padding: 0.75rem 1rem; }
   .page-container { padding: 1rem; }
-  .dashboard-tabs { top: 3.9rem; }
+  .dashboard-tabs {
+    top: 3.5rem;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  .dashboard-tabs::-webkit-scrollbar { display: none; }
+  .tab-btn { flex: 0 0 auto; }
+  .teams-setup-grid {
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+  }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
+  .navbar {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .page-container {
+    padding: 0.75rem max(0.75rem, env(safe-area-inset-right)) 0.75rem max(0.75rem, env(safe-area-inset-left));
+  }
+  .btn { min-height: 44px; }
+  .form-control { font-size: 1rem; }
+  .card, .card-glass { padding: 1rem; }
+  .page-hero { padding: 2rem 0.5rem 1.5rem; }
+  .page-hero p { font-size: 1rem; }
+
+  .section-header {
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+  .section-title { font-size: 1.15rem; }
+
+  .tournament-status-bar {
+    align-items: stretch;
+    padding: 1rem;
+  }
+  .status-info {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .status-item-value { overflow-wrap: anywhere; }
+  .tournament-status-bar > .btn {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .dashboard-tabs { top: 3.25rem; }
+  .tab-btn {
+    padding: 0.55rem 0.75rem;
+    font-size: 0.8rem;
+  }
+
+  .option-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .option-card { padding: 0.75rem 0.5rem; }
+  .option-desc { overflow-wrap: anywhere; }
+
+  .team-setup-card { padding: 1rem; }
+  .player-input { min-width: 0; font-size: 1rem; }
+  .player-input-row { gap: 0.4rem; }
+  .team-setup-submit {
+    flex-direction: column;
+    align-items: stretch !important;
+  }
+  .team-setup-submit .btn { width: 100%; justify-content: center; }
+
+  .match-card { padding: 1rem 0.85rem; }
+  .match-teams { gap: 0.5rem; }
+  .match-team { min-width: 0; }
+  .team-name { overflow-wrap: anywhere; }
+  .match-score-display { min-width: 56px; }
+
   .score-entry-grid { gap: 0.4rem; }
   .score-entry-team { padding: 0.6rem; }
   .score-entry-name { font-size: 0.85rem; }
+
+  .modal-overlay { padding: 0.75rem; }
+  .modal {
+    padding: 1.25rem;
+    border-radius: var(--radius-lg);
+    max-height: calc(100dvh - 1.5rem);
+  }
+
+  .toast-container {
+    left: max(1rem, env(safe-area-inset-left));
+    right: max(1rem, env(safe-area-inset-right));
+    bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+  .toast { width: 100%; min-width: 0; }
+
+  .landing-container {
+    min-height: 100svh;
+    padding: 1.25rem max(1rem, env(safe-area-inset-right)) 1.25rem max(1rem, env(safe-area-inset-left));
+  }
+  .landing-card { padding: 1.25rem; }
+  .code-input { font-size: 1.25rem; }
+}
+
+@media (max-width: 360px) {
+  .tab-btn {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.75rem;
+  }
+  .option-title { font-size: 0.82rem; }
+  .option-desc { font-size: 0.7rem; }
+  .match-team .team-name { font-size: 0.9rem; }
+  .score-entry-grid { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); }
 }
 
 /* ===== MODAL ===== */
@@ -1411,7 +1514,7 @@ select.form-control {
   z-index: 1;
   width: 100%;
   margin-top: auto;
-  padding: 1.25rem 1rem;
+  padding: 1.25rem 1rem max(1.25rem, env(safe-area-inset-bottom));
   color: var(--text-muted);
   font-family: 'Courier New', Courier, monospace;
   font-size: 0.75rem;
