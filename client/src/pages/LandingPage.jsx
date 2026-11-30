@@ -67,7 +67,6 @@ export default function LandingPage() {
                   setError('');
                 }}
                 maxLength={6}
-                autoFocus
                 autoComplete="off"
               />
             </div>
